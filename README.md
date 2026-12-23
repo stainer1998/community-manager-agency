@@ -5,50 +5,59 @@ CLI en Python que funciona como una pequeña agencia de redes sociales. Analiza 
 ## Diagrama de agentes
 
 ```mermaid
-flowchart TD
-    U([Tú]) -->|nicho y objetivos| CLI["main.py<br/>menú interactivo"]
-    CLI --> ORQ
+%%{init: {"theme": "base", "flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 48, "padding": 14, "wrappingWidth": 260}, "themeVariables": {"fontFamily": "ui-sans-serif, system-ui, sans-serif", "fontSize": "15px", "lineColor": "#8b949e", "clusterBkg": "transparent", "clusterBorder": "#8b949e", "titleColor": "#8b949e", "edgeLabelBackground": "#d0d7de"}}}%%
+flowchart TB
+    U(["<b>Tú</b><br/>nicho y objetivos"])
+    BIN[("<b>Buffer</b><br/>canales y métricas")]
+    ORQ["<b>Orquestador</b><br/>Sonnet · bucle de herramientas"]
 
-    subgraph ORQ["orchestrator.py · Orquestador (Sonnet)"]
-        LOOP["_run_with_tools()<br/>bucle de herramientas"]
+    subgraph F1["① ANÁLISIS"]
+        direction LR
+        PA["<b>Perfiles</b><br/>Haiku"]
+        NA["<b>Nicho</b><br/>Haiku"]
+        AA["<b>Métricas</b><br/>Haiku"]
     end
 
-    LOOP <-->|tools/call JSON-RPC| BC["buffer_client.py"]
-    BC <--> BUF[("Buffer MCP<br/>mcp.buffer.com")]
+    SA["<b>Estratega</b><br/>Sonnet · plan mensual"]
+    G1(["<b>¿Apruebas el plan?</b>"])
+    CA["<b>Redactor</b><br/>Sonnet · posts de la semana"]
 
-    subgraph AG["agents.py · una llamada cada uno, sin herramientas"]
-        PA["1. Analista de perfiles<br/>(Haiku)"]
-        NA["2. Analista de nicho<br/>(Haiku)"]
-        AA["3. Analista de métricas<br/>(Haiku)"]
-        SA["4. Estratega<br/>(Sonnet)"]
-        CA["5. Redactor<br/>(Sonnet)"]
+    subgraph F3["② POR CADA POST, EN PARALELO"]
+        direction LR
+        D["<b>Diseñador</b><br/>Opus · Claude Code"]
+        G2(["<b>¿Apruebas el post?</b>"])
     end
 
-    LOOP -->|canales| PA
-    PA --> NA
-    LOOP -->|métricas 30 días| AA
-    PA --> SA
-    NA --> SA
-    AA --> SA
-    SA --> G1{"Aprobación<br/>del plan"}
-    G1 -->|sí| CA
-    CA -->|posts separados por ---| SPLIT["un trabajo por post"]
+    PNG[/"<b>Imagen PNG</b><br/>tarjeta o ilustración"/]
+    BOUT[("<b>Buffer</b><br/>post programado")]
 
-    subgraph DIS["designer.py → Claude Code · en paralelo"]
-        D1["designer<br/>(Opus, esfuerzo bajo, 5 min)"]
-        D1 -->|tarjeta| R1["render.mjs<br/>satori + resvg"]
-        D1 -->|ilustración 2D / iso| R2["render-scene.mjs<br/>stage.mjs (iso) o flat.mjs (2D)<br/>en Chromium headless"]
-        R1 --> PNG[/"graphics/out/&lt;nombre&gt;.png"/]
-        R2 --> PNG
-    end
+    U --> ORQ
+    BIN --> ORQ
+    ORQ --> PA & NA & AA
+    PA & NA & AA --> SA
+    SA --> G1
+    G1 -- sí --> CA
+    CA --> D & G2
+    D --> PNG
+    G2 -- "sí · isAiGenerated" --> BOUT
+    PNG -. "se adjunta a mano" .-> BOUT
 
-    SPLIT --> D1
-    SPLIT --> G2{"Aprobación<br/>de cada post"}
-    G2 -->|sí| LOOP
-    G2 -->|no| X["se cancela su diseñador"]
-    LOOP -->|create_post + isAiGenerated| BUF
-    PNG -->|se adjunta a mano| BUF
+    classDef you fill:#2d333b,stroke:#c9d1d9,color:#f0f6fc,stroke-width:1.5px
+    classDef api fill:#10302b,stroke:#2dd4a7,color:#e6edf3,stroke-width:1.5px
+    classDef code fill:#1e2347,stroke:#8ea2ff,color:#e6edf3,stroke-width:1.5px
+    classDef gate fill:#3a2c0c,stroke:#e3b341,color:#f8e3a1,stroke-width:1.5px
+    classDef ext fill:#161b22,stroke:#8b949e,color:#e6edf3,stroke-width:1.5px
+
+    style F1 fill:transparent,stroke:#8b949e,stroke-dasharray:5 4,color:#8b949e
+    style F3 fill:transparent,stroke:#8b949e,stroke-dasharray:5 4,color:#8b949e
+    class U you
+    class ORQ,PA,NA,AA,SA,CA api
+    class D code
+    class G1,G2 gate
+    class BIN,BOUT,PNG ext
 ```
+
+🟩 Claude por API (`agents.py` y orquestador) · 🟦 Claude Code (`designer`) · 🟨 tu aprobación · ⬛ Buffer y archivos
 
 ## Los agentes
 
