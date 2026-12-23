@@ -1,0 +1,9 @@
+{
+  "template": "compare",
+  "title": "¿Wi-Fi de 2.4 o de 5 GHz?",
+  "columns": [
+    { "label": "2.4 GHz", "items": ["Llega más lejos", "Atraviesa mejor las paredes", "Más lento"] },
+    { "label": "5 GHz", "items": ["Más rápido", "Menos alcance", "Ideal cerca del router"], "highlight": true }
+  ],
+  "altText": "Comparación: Wi-Fi 2.4 GHz llega más lejos y atraviesa mejor las paredes, pero es más lento. 5 GHz es más rápido, con menos alcance, ideal cerca del router."
+}

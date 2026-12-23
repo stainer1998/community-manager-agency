@@ -1,0 +1,12 @@
+{
+  "template": "terminal",
+  "title": "Formatea sin perder tus programas",
+  "shell": "powershell",
+  "lines": [
+    "# Antes de formatear",
+    "winget export -o programas.json",
+    "# En el equipo limpio",
+    "winget import programas.json"
+  ],
+  "altText": "Terminal con dos comandos: winget export -o programas.json antes de formatear, y winget import programas.json en el equipo limpio."
+}

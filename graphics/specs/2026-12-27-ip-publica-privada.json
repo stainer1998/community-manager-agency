@@ -1,0 +1,15 @@
+{
+  "template": "diagram",
+  "title": "IP pública e IP privada",
+  "chain": [
+    { "label": "Internet", "sub": "IP pública" },
+    { "label": "Router", "sub": "192.168.1.1", "highlight": true }
+  ],
+  "children": [
+    { "label": "PC", "sub": "192.168.1.10" },
+    { "label": "NAS", "sub": "192.168.1.20" },
+    { "label": "Celular", "sub": "192.168.1.30" },
+    { "label": "Smart TV", "sub": "192.168.1.40" }
+  ],
+  "altText": "Diagrama de una red doméstica: internet se conecta al router por la IP pública, y el router reparte IP privadas 192.168.1.x al PC, NAS, celular y smart TV."
+}
